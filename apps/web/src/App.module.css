@@ -1,0 +1,477 @@
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.headerInner,
+.main {
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.headerInner {
+  min-height: 72px;
+  display: flex;
+  align-items: stretch;
+  gap: 46px;
+}
+.brand,
+.nav,
+.nav a,
+.connection,
+.status,
+.headLabel,
+.pill,
+.disabledLabel,
+.local,
+.footer span,
+.transcriptFoot,
+.micButton,
+.monitorLabel {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 9px;
+  white-space: nowrap;
+  font-weight: 650;
+  letter-spacing: -0.85px;
+  font-size: 21px;
+}
+.brandMark {
+  display: grid;
+  place-items: center;
+  background: var(--maroon);
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.brandMark svg {
+  width: 22px;
+  stroke-width: 2.5;
+}
+.ai {
+  font:
+    600 11px/1 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.nav {
+  align-self: stretch;
+  gap: 25px;
+}
+.nav a {
+  height: 100%;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  padding: 2px 3px 0;
+}
+.nav svg {
+  width: 16px;
+}
+.nav a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--maroon-light);
+}
+.nav a:hover {
+  color: white;
+}
+.connection {
+  margin: auto 0 auto auto;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.connection button {
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  padding: 2px 0 2px 8px;
+}
+.connection button:hover:enabled {
+  color: white;
+}
+.status {
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.status i,
+.pill i,
+.smallDot {
+  width: 6px;
+  height: 6px;
+  background: #8d8480;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status[data-state="online"] i {
+  background: #74dbad;
+}
+.status[data-state="offline"] i {
+  background: #f2b484;
+}
+.main {
+  padding-top: clamp(32px, 5.5vh, 60px);
+  padding-bottom: 24px;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.monitorLabel,
+.local,
+.count,
+.disabledLabel,
+.pill,
+.transcriptFoot,
+.footer {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+h1 {
+  font-size: clamp(37px, 3.8vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+.titleRow p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #a1a6b4;
+  margin-top: 10px;
+}
+.local {
+  flex-shrink: 0;
+  gap: 8px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 11px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.left {
+  display: grid;
+  gap: 18px;
+}
+.card,
+.transcript {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cardHead {
+  min-height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+}
+.headLabel,
+.pill,
+.disabledLabel {
+  gap: 8px;
+}
+.headLabel {
+  gap: 10px;
+}
+.headLabel > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--maroon-light);
+}
+h2 {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.pill,
+.count {
+  font-size: 10px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--surface);
+}
+.monitor {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(175px, 22vh, 245px);
+  margin: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.waveform {
+  position: absolute;
+  width: 100%;
+  height: 83%;
+  top: 12%;
+  inset-inline: 0;
+  background: var(--maroon-light);
+  mask: url("/signal.png") center / 100% 100% no-repeat;
+}
+.monitorLabel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  font-size: 9px;
+  gap: 6px;
+}
+.monitorLabel span {
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--maroon-light);
+}
+.micRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+}
+h3 {
+  font-weight: 580;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.micRow p,
+.empty p {
+  color: #a1a6b4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.micRow p {
+  margin-top: 4px;
+}
+.micButton {
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 550;
+  padding: 10px 12px;
+}
+.disabledLabel {
+  color: var(--muted);
+  font-size: 11px;
+}
+.compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0 16px 16px;
+  padding: 12px;
+}
+.compose textarea {
+  outline: none;
+  resize: none;
+  background: none;
+  border: 0;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+  color: var(--muted);
+  font-size: 13px;
+}
+.compose textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.compose button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  background: var(--surface);
+  width: 33px;
+  height: 32px;
+}
+.transcript {
+  display: flex;
+  flex-direction: column;
+  scroll-margin: 16px;
+}
+.transcript .cardHead {
+  border-bottom: 1px solid var(--line);
+}
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 18px;
+}
+.emptyIcon {
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--line);
+  color: var(--maroon-light);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-bottom: 24px;
+}
+.empty h3 {
+  font-size: 18px;
+}
+.empty p {
+  max-width: 235px;
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.transcriptFoot {
+  border-top: 1px solid var(--line);
+  padding: 13px 20px;
+  color: var(--muted);
+  font-size: 11px;
+  gap: 8px;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 17px;
+}
+.footer span {
+  gap: 7px;
+}
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  z-index: 3;
+  background: var(--surface);
+  border-radius: 5px;
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}
+@media (min-width: 1600px) {
+  .main {
+    padding-top: 64px;
+  }
+}
+@media (max-width: 900px) {
+  .headerInner,
+  .main {
+    width: calc(100% - 48px);
+  }
+  .headerInner {
+    gap: 25px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .micRow {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .main,
+  .headerInner {
+    width: calc(100% - 32px);
+  }
+  .headerInner {
+    flex-wrap: wrap;
+    gap: 0;
+    min-height: auto;
+    padding-top: 14px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    height: 45px;
+    margin-top: 6px;
+  }
+  .connection {
+    margin-left: auto;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .local {
+    display: none;
+  }
+  .titleRow {
+    margin-bottom: 22px;
+  }
+  .empty {
+    min-height: 230px;
+  }
+  .main {
+    padding-top: 28px;
+  }
+  .cardHead {
+    padding-inline: 16px;
+  }
+  .micRow {
+    padding: 16px;
+  }
+  .footer {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .headerInner,
+  .main {
+    width: calc(100% - 20px);
+  }
+  .brand {
+    gap: 5px;
+  }
+  .status {
+    font-size: 11px;
+  }
+  .connection {
+    gap: 5px;
+  }
+  .brandMark {
+    width: 26px;
+    height: 26px;
+  }
+}
