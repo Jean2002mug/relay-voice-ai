@@ -29,10 +29,10 @@ describe("conversation studio", () => {
     expect(
       (
         screen.getByRole("button", {
-          name: "Start session",
+          name: "Start recording",
         }) as HTMLButtonElement
       ).disabled,
-    ).toBe(true);
+    ).toBe(false);
     expect(
       (
         screen.getByRole("textbox", {

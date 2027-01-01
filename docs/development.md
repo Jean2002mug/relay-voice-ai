@@ -31,7 +31,7 @@ npm run format:check
 
 Use `npm run format` to apply formatting. Unit and integration tests cover invalid configuration, API response contracts, request IDs, log privacy, CORS, errors, UI control states, connection timeout, and recovery. The GitHub Actions workflow installs with `npm ci` and runs lint, type checks, tests, and build on pushes and pull requests. Keep paid Actions usage disabled for the zero-budget project.
 
-Open the studio at **http://127.0.0.1:5173**. A successful check shows **API connected**. Use the adjacent refresh button to retry immediately. A failed request, a five-second timeout, or an invalid body shows **API offline**. The client checks again 30 seconds after each completed attempt. The voice illustration is static artwork. The transcript starts empty and disabled controls never request microphone access.
+Open the studio at **http://127.0.0.1:5173**. A successful check shows **API connected**. Use the adjacent refresh button to retry immediately. A failed request, a five-second timeout, or an invalid body shows **API offline**. The client checks again 30 seconds after each completed attempt. Local recording works in either connection state. The transcript starts empty. See the [microphone verification steps](../README.md#verify-with-a-physical-microphone).
 
 ## Local production preview
 

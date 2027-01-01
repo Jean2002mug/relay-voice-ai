@@ -24,7 +24,7 @@
 .local,
 .footer span,
 .transcriptFoot,
-.micButton,
+.controls > *,
 .monitorLabel {
   display: flex;
   align-items: center;
@@ -230,8 +230,16 @@ h2 {
   height: 83%;
   top: 12%;
   inset-inline: 0;
+  color: var(--maroon-light);
+}
+.waveNote {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: var(--muted);
+}
+.pill[data-state="recording"] i {
   background: var(--maroon-light);
-  mask: url("/signal.png") center / 100% 100% no-repeat;
 }
 .monitorLabel {
   position: absolute;
@@ -268,7 +276,15 @@ h3 {
 .micRow p {
   margin-top: 4px;
 }
-.micButton {
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.micRow:has(a[download]) {
+  flex-wrap: wrap;
+}
+.controls > * {
   justify-content: center;
   gap: 8px;
   background: var(--surface);
@@ -279,6 +295,15 @@ h3 {
   white-space: nowrap;
   font-weight: 550;
   padding: 10px 12px;
+}
+.controls svg {
+  width: 16px;
+  height: 16px;
+}
+.controls button:hover:enabled,
+.controls a:hover {
+  border-color: var(--maroon-light);
+  color: var(--ink);
 }
 .disabledLabel {
   color: var(--muted);
