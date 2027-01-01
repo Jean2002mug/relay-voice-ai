@@ -9,12 +9,12 @@ import {
   LockKeyhole,
   MessageSquareText,
   MessagesSquare,
-  MicOff,
   Monitor,
   RefreshCw,
   SendHorizontal,
 } from "lucide-react";
 import { useConnection } from "./useConnection";
+import { VoiceConsole } from "./VoiceConsole";
 import styles from "./App.module.css";
 
 const statusText = {
@@ -71,37 +71,6 @@ function Header() {
         </div>
       </div>
     </header>
-  );
-}
-
-function VoiceConsole() {
-  return (
-    <section aria-labelledby="voice-title" className={styles.card}>
-      <div className={styles.cardHead}>
-        <div className={styles.headLabel}>
-          <AudioLines />
-          <h2 id="voice-title">Voice console</h2>
-        </div>
-        <span className={styles.pill}>
-          <i /> Standby
-        </span>
-      </div>
-      <div className={styles.monitor} aria-hidden="true">
-        <span className={styles.monitorLabel}>
-          <span /> VOICE CHANNEL
-        </span>
-        <span className={styles.waveform} />
-      </div>
-      <div className={styles.micRow}>
-        <div>
-          <h3>Microphone</h3>
-          <p>Voice input is unavailable in this release.</p>
-        </div>
-        <button disabled className={styles.micButton}>
-          <MicOff size={16} /> Start session
-        </button>
-      </div>
-    </section>
   );
 }
 
